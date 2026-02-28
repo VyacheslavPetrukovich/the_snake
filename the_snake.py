@@ -2,7 +2,6 @@
 Реализована логика движения, роста и столкновения змейки.
 """
 from random import choice, randint
-
 import pygame  # type: ignore
 
 
@@ -11,10 +10,12 @@ GRID_SIZE = 20
 GRID_WIDTH = SCREEN_WIDTH // GRID_SIZE
 GRID_HEIGHT = SCREEN_HEIGHT // GRID_SIZE
 SCREEN_CENTER = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
+
 UP = (0, -1)
 DOWN = (0, 1)
 LEFT = (-1, 0)
 RIGHT = (1, 0)
+
 BOARD_BACKGROUND_COLOR = (0, 0, 20)
 BORDER_COLOR = (0, 180, 90)
 APPLE_COLOR = (255, 20, 100)
