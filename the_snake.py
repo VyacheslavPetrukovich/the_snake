@@ -1,9 +1,10 @@
 """Игра «Змейка» на pygame.
 Реализована логика движения, роста и столкновения змейки.
 """
-from random import choice, randint
-import pygame  # type: ignore
 
+from random import choice, randint
+
+import pygame  # type: ignore
 
 SCREEN_WIDTH, SCREEN_HEIGHT = 640, 480
 GRID_SIZE = 20
