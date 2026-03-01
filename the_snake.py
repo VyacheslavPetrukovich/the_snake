@@ -70,7 +70,7 @@ class Stone(GameObject):
         free_cells = ALL_CELLS - occupied
 
         if not free_cells:
-            raise ValueError("Нет свободных ячеек на поле!")
+            raise ValueError('Нет свободных ячеек на поле!')
         else:
             self.position = choice(tuple(free_cells))
 
