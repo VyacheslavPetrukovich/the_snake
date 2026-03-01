@@ -135,7 +135,7 @@ class Snake(GameObject):
         return self.get_head_position() in self.positions[1:]
 
     def check_stone_collision(self, stone, apple):
-        """Обрабатывает столкновение змейки с камнем."""
+        """Проверяет столкновение змейки с камнем."""
         if self.get_head_position() == stone.position:
             self.grow(False)
             occupied = self.positions + [apple.position]
