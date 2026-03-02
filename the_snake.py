@@ -54,8 +54,7 @@ class Stone(GameObject):
 
     def __init__(self, color=STONE_COLOR, occupied_positions=None):
         super().__init__(color=color)
-        if occupied_positions is None:
-            occupied_positions = []
+        occupied_positions = occupied_positions or []
         self.randomize_position(occupied_positions)
 
     def draw(self):
@@ -71,8 +70,7 @@ class Stone(GameObject):
 
         if not free_cells:
             raise ValueError('Нет свободных ячеек на поле!')
-        else:
-            self.position = choice(tuple(free_cells))
+        self.position = choice(tuple(free_cells))
 
 
 class Apple(Stone):
@@ -99,11 +97,14 @@ class Snake(GameObject):
             self.next_direction = None
 
     def grow(self, flag):
-        """Изменяет длину змейки в зависимости от условий."""
+        """Увеличивает змейку при столкновении с яблоком"""
         if flag and self.last is not None:
             self.positions.append(self.last)
             self.last = None
-        elif not flag and len(self.positions) > 1:
+
+    def shrink(self, flag):
+        """Уменьшает змейку при столкновении с камнем"""
+        if not flag and len(self.positions) > 1:
             self.positions.pop()
             self.last = None
 
@@ -133,15 +134,6 @@ class Snake(GameObject):
     def check_self_collision(self):
         """Проверяет столкновение змейки с самой собой."""
         return self.get_head_position() in self.positions[1:]
-
-    def check_stone_collision(self, stone, apple):
-        """Проверяет столкновение змейки с камнем."""
-        if self.get_head_position() == stone.position:
-            self.grow(False)
-            occupied = self.positions + [apple.position]
-            stone.randomize_position(occupied)
-            return True
-        return False
 
     def reset(self):
         """Сбрасывает змейку в начальное состояние."""
@@ -190,8 +182,10 @@ def main():
             occupied = snake.positions + [stone.position]
             apple.randomize_position(occupied)
 
-        elif snake.check_stone_collision(stone, apple):
-            pass
+        if snake.get_head_position() == stone.position:
+            snake.shrink(False)
+            occupied = snake.positions + [apple.position]
+            stone.randomize_position(occupied)
 
         elif snake.check_self_collision():
             snake.reset()
