@@ -182,7 +182,7 @@ def main():
             occupied = snake.positions + [stone.position]
             apple.randomize_position(occupied)
 
-        if snake.get_head_position() == stone.position:
+        elif snake.get_head_position() == stone.position:
             snake.shrink(False)
             occupied = snake.positions + [apple.position]
             stone.randomize_position(occupied)
